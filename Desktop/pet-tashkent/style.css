@@ -1,0 +1,49 @@
+:root{
+  --primary:#0b9488;
+  --accent:#f6a623;
+  --bg:#fbfbfd;
+  --muted:#6b7280;
+  --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, "Segoe UI", Roboto, Arial; background:var(--bg);color:#0f172a}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--card);box-shadow:0 2px 8px rgba(2,6,23,0.06);position:sticky;top:0;z-index:40}
+.logo{font-weight:700;font-size:20px;color:var(--primary)}
+.nav{display:flex;gap:12px;align-items:center}
+.select{padding:8px;border-radius:8px;border:1px solid #e6e6e9;background:white}
+.btn{background:var(--primary);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+.hero{display:flex;gap:20px;align-items:center;padding:36px 0}
+.hero h1{margin:0;font-size:36px}
+.card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 8px 20px rgba(2,6,23,0.06)}
+.carousel-viewport{overflow:hidden;white-space:nowrap;padding:12px;border-radius:12px}
+.pet-card{display:inline-block;width:220px;margin-right:12px;background:#fff;border-radius:10px;vertical-align:top;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,0.06);}
+.pet-card img{width:220px;height:140px;object-fit:cover;border-top-left-radius:10px;border-top-right-radius:10px}
+.pet-card .meta{padding:8px}
+.pet-card h4{margin:0 0 6px 0;font-size:16px}
+.pet-card .sub{color:var(--muted);font-size:13px}
+
+.footer{margin-top:28px;padding:20px;background:linear-gradient(180deg,#fff,#fbfbfb);display:flex;gap:20px;align-items:flex-start;justify-content:space-between;border-radius:12px}
+.map-thumb{width:320px;height:180px;border-radius:8px;overflow:hidden}
+.small{font-size:13px;color:var(--muted)}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;z-index:60}
+.modal{width:92%;max-width:760px;background:white;padding:18px;border-radius:12px;box-shadow:0 20px 40px rgba(2,6,23,0.3)}
+.flex{display:flex;gap:12px}
+.input, textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6e6e9}
+.row{display:flex;gap:12px}
+.badge{display:inline-block;padding:4px 8px;background:#f1f5f9;border-radius:999px;font-size:12px;color:var(--muted)}
+
+.chat-toggle{position:fixed;right:18px;bottom:18px;z-index:80}
+.chat-window{position:fixed;right:18px;bottom:86px;width:320px;height:420px;background:white;border-radius:12px;box-shadow:0 20px 40px rgba(2,6,23,0.2);display:flex;flex-direction:column;overflow:hidden;z-index:80}
+.chat-header{padding:8px;border-bottom:1px solid #f1f5f9}
+.chat-messages{flex:1;padding:8px;overflow:auto}
+.chat-input{padding:8px;border-top:1px solid #f1f5f9;display:flex;gap:8px}
+.small-link{color:var(--primary);text-decoration:underline;cursor:pointer;font-size:13px}
+
+@media (max-width:720px){
+  .hero{flex-direction:column;align-items:flex-start}
+  .pet-card{width:180px}
+  .pet-card img{width:180px;height:120px}
+  .map-thumb{width:220px;height:140px}
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Tashkent - Городская экосистема животных</title>
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Верхняя навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" id="homeLink">
+                <i class="fas fa-paw"></i>
+                <span>Pet Tashkent</span>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home"><i class="fas fa-home"></i> Домой</a>
+                <a href="#animals" class="nav-link" data-section="animals"><i class="fas fa-paw"></i> Животные</a>
+                <a href="#docs" class="nav-link" data-section="docs"><i class="fas fa-file-alt"></i> Документы</a>
+                <a href="#dashboard" class="nav-link" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Дашборд</a>
+                <a href="#map" class="nav-link" data-section="map"><i class="fas fa-map-marker-alt"></i> Карта</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="language-switcher" id="languageSwitcher">
+                    <button class="lang-btn active" data-lang="ru">
+                        <i class="fas fa-globe"></i> Рус
+                    </button>
+                    <div class="lang-dropdown">
+                        <button class="lang-option" data-lang="uz-cyr">Узб (кир)</button>
+                        <button class="lang-option" data-lang="uz-lat">O'zb (lot)</button>
+                        <button class="lang-option" data-lang="en">English</button>
+                    </div>
+                </div>
+                
+                <div class="auth-buttons">
+                    <button id="loginBtn" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                    <button id="registerBtn" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Регистрация
+                    </button>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Главная секция -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="title">Pet Tashkent</h1>
+            <p class="hero-subtitle" data-i18n="welcome">Добро пожаловать в городскую экосистему животных</p>
+            <p class="hero-description" data-i18n="mission">
+                Платформа для поиска, покупки, временного ухода и помощи животным. 
+                Мы объединяем любящих хозяев, приюты и ветеринаров в одном месте.
+            </p>
+            
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-i18n="feature1">Продажа/Покупка</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <span data-i18n="feature2">Временный уход</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span data-i18n="feature3">Бесплатная передача</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span data-i18n="feature4">Пожертвования</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span data-i18n="feature5">Карта клиник</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-animation">
+            <div class="floating-paw"><i class="fas fa-paw"></i></div>
+            <div class="floating-paw"><i class="fas fa-paw"></i></div>
+            <div class="floating-paw"><i class="fas fa-paw"></i></div>
+        </div>
+    </section>
+
+    <!-- Карусель животных -->
+    <section id="animals" class="animals-section">
+        <h2 class="section-title" data-i18n="animalsTitle">Наши питомцы ждут дом</h2>
+        <p class="section-subtitle" data-i18n="animalsSubtitle">25+ животных готовы к переезду в любящую семью</p>
+        
+        <div class="carousel-container">
+            <div class="carousel-track" id="animalCarousel">
+                <!-- Карточки будут сгенерированы через JS -->
+            </div>
+        </div>
+        
+        <div class="carousel-controls">
+            <button class="carousel-btn prev-btn" id="prevBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn next-btn" id="nextBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Модальное окно деталей животного -->
+    <div id="animalModal" class="modal">
+        <div class="modal-content animal-modal">
+            <button class="modal-close" id="closeAnimalModal">&times;</button>
+            <div class="animal-modal-content">
+                <div class="animal-modal-images">
+                    <img id="modalAnimalImage" src="" alt="">
+                </div>
+                <div class="animal-modal-info">
+                    <h3 id="modalAnimalName"></h3>
+                    <div class="animal-details-grid">
+                        <div class="detail">
+                            <i class="fas fa-dna"></i>
+                            <span id="modalAnimalBreed"></span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-birthday-cake"></i>
+                            <span id="modalAnimalAge"></span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-weight"></i>
+                            <span id="modalAnimalWeight"></span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-venus-mars"></i>
+                            <span id="modalAnimalGender"></span>
+                        </div>
+                    </div>
+                    <p id="modalAnimalDescription" class="animal-description"></p>
+                    <div class="animal-actions">
+                        <button class="btn btn-primary" id="interestedBtn">
+                            <i class="fas fa-heart"></i> Заинтересован
+                        </button>
+                        <button class="btn btn-outline" id="callBtn">
+                            <i class="fas fa-phone"></i> Позвонить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальные окна логина/регистрации -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email или телефон" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Войти</button>
+                <div class="auth-divider">или</div>
+                <button type="button" class="btn btn-google" id="googleLoginBtn">
+                    <i class="fab fa-google"></i> Войти через Google
+                </button>
+                <p class="auth-switch">
+                    Нет аккаунта? <a href="#" id="switchToRegister">Зарегистрироваться</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" id="closeRegisterModal">&times;</button>
+            <h2>Регистрация</h2>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <input type="text" id="registerName" placeholder="Имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="registerPhone" placeholder="Телефон" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerPassword" placeholder="Пароль" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerConfirmPassword" placeholder="Подтвердите пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+                <p class="auth-switch">
+                    Уже есть аккаунт? <a href="#" id="switchToLogin">Войти</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Дашборд и поиск -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="animalSearch" placeholder="Найти питомца (например: овчарка, котенок, перс)" 
+                       data-i18n="searchPlaceholder">
+                <div id="searchSuggestions" class="search-suggestions"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="saleBtn" class="btn btn-action">
+                    <i class="fas fa-tag"></i> Продажа
+                </button>
+                <button id="fosterBtn" class="btn btn-action">
+                    <i class="fas fa-home"></i> Временный уход
+                </button>
+            </div>
+        </div>
+        
+        <div id="searchResults" class="search-results">
+            <!-- Результаты поиска -->
+        </div>
+    </section>
+
+    <!-- Формы продажи и ухода -->
+    <div id="saleModal" class="modal">
+        <div class="modal-content form-modal">
+            <button class="modal-close" id="closeSaleModal">&times;</button>
+            <h2>Форма продажи животного</h2>
+            <form id="saleForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Фото питомца</label>
+                        <div class="image-upload">
+                            <input type="file" accept="image/*" id="petImage">
+                            <label for="petImage" class="upload-label" id="uploadLabel">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Загрузить фото</span>
+                            </label>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Имя питомца</label>
+                        <input type="text" id="petName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Вид</label>
+                        <select id="petType" required>
+                            <option value="">Выберите вид</option>
+                            <option value="dog">Собака</option>
+                            <option value="cat">Кошка</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Порода</label>
+                        <input type="text" id="petBreed" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Возраст (лет)</label>
+                        <input type="number" id="petAge" min="0" max="30" step="0.5" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Вес (кг)</label>
+                        <input type="number" id="petWeight" min="0.1" step="0.1" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Описание</label>
+                        <textarea id="petDescription" rows="4" placeholder="Расскажите о характере, привычках, особенностях..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Цена (сум)</label>
+                        <input type="number" id="petPrice" min="0" placeholder="0 для бесплатной передачи">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" id="submitSaleForm">
+                    <i class="fas fa-paper-plane"></i> Отправить на модерацию
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="fosterModal" class="modal">
+        <div class="modal-content form-modal">
+            <button class="modal-close" id="closeFosterModal">&times;</button>
+            <h2>Форма временного ухода</h2>
+            <form id="fosterForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Опыт содержания животных</label>
+                        <textarea id="fosterExperience" rows="3" placeholder="Расскажите о вашем опыте с животными..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Тип жилья</label>
+                        <select id="housingType" required>
+                            <option value="">Выберите тип</option>
+                            <option value="apartment">Квартира</option>
+                            <option value="house">Частный дом</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Период ухода (дней)</label>
+                        <input type="number" id="fosterPeriod" min="1" max="365" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Предпочтительные животные</label>
+                        <textarea id="preferredAnimals" rows="2" placeholder="Каких животных вы готовы принять?" required></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Дополнительные условия</label>
+                        <textarea id="fosterConditions" rows="3" placeholder="Особые требования или условия..."></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" id="submitFosterForm">
+                    <i class="fas fa-home"></i> Отправить заявку
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Чат-бот -->
+    <div class="chatbot-container">
+        <button id="chatbotToggle" class="chatbot-btn">
+            <i class="fas fa-robot"></i>
+        </button>
+        
+        <div id="chatbotWindow" class="chatbot-window">
+            <div class="chatbot-header">
+                <h3>Pet Assistant</h3>
+                <button class="chatbot-close" id="closeChatbot">&times;</button>
+            </div>
+            
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot">
+                    Привет! Я помощник Pet Tashkent. Спросите меня о животных, приютах или правилах сайта.
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Задайте вопрос...">
+                <button id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Документация -->
+    <section id="docs" class="docs-section">
+        <div class="docs-container">
+            <h2 class="section-title">Документация и правила</h2>
+            
+            <div class="docs-tabs">
+                <button class="docs-tab active" data-tab="about">О нас</button>
+                <button class="docs-tab" data-tab="privacy">Конфиденциальность</button>
+                <button class="docs-tab" data-tab="terms">Условия</button>
+                <button class="docs-tab" data-tab="faq">FAQ</button>
+                <button class="docs-tab" data-tab="stories">Истории</button>
+            </div>
+            
+            <div class="docs-content">
+                <div id="aboutTab" class="docs-tab-content active">
+                    <h3>О платформе Pet Tashkent</h3>
+                    <p>Pet Tashkent — это инновационная городская экосистема, созданная для улучшения жизни животных и упрощения взаимодействия между владельцами, приютами и ветеринарными клиниками. Наша миссия — создать безопасное и удобное пространство для всех, кто заботится о благополучии животных.</p>
+                    <p>Мы объединяем:</p>
+                    <ul>
+                        <li>Владельцев животных, желающих найти новых хозяев для своих питомцев</li>
+                        <li>Людей, ищущих верного друга</li>
+                        <li>Волонтеров, готовых предоставить временный уход</li>
+                        <li>Приюты и благотворительные организации</li>
+                        <li>Ветеринарные клиники и специалистов</li>
+                    </ul>
+                    <p>Платформа была основана в 2023 году группой энтузиастов в Ташкенте. За первый год работы мы помогли найти дом для более чем 500 животных и собрали свыше 100 миллионов сумов в качестве пожертвований для приютов.</p>
+                </div>
+                
+                <div id="privacyTab" class="docs-tab-content">
+                    <h3>Политика конфиденциальности</h3>
+                    <p>Ваша конфиденциальность важна для нас. Настоящая Политика конфиденциальности описывает, как Pet Tashkent собирает, использует и защищает вашу личную информацию.</p>
+                    <h4>Собираемая информация</h4>
+                    <p>Мы можем собирать следующую информацию:</p>
+                    <ul>
+                        <li>Имя и контактные данные</li>
+                        <li>Демографическая информация</li>
+                        <li>Информацию о ваших питомцах</li>
+                        <li>Данные о ваших взаимодействиях с платформой</li>
+                    </ul>
+                    <h4>Использование информации</h4>
+                    <p>Мы используем собранную информацию для:</p>
+                    <ul>
+                        <li>Предоставления услуг платформы</li>
+                        <li>Улучшения пользовательского опыта</li>
+                        <li>Обработки транзакций</li>
+                        <li>Отправки уведомлений и обновлений</li>
+                    </ul>
+                </div>
+                
+                <div id="termsTab" class="docs-tab-content">
+                    <h3>Условия использования</h3>
+                    <p>Используя платформу Pet Tashkent, вы соглашаетесь с настоящими Условиями использования.</p>
+                    <h4>Общие положения</h4>
+                    <p>1. Платформа предоставляется "как есть" без каких-либо гарантий.</p>
+                    <p>2. Мы оставляем за собой право изменять условия без предварительного уведомления.</p>
+                    <p>3. Вы несете ответственность за точность предоставляемой информации.</p>
+                    <h4>Обязанности пользователей</h4>
+                    <p>Пользователи обязуются:</p>
+                    <ul>
+                        <li>Предоставлять достоверную информацию</li>
+                        <li>Уважительно общаться с другими пользователями</li>
+                        <li>Не использовать платформу для незаконной деятельности</li>
+                        <li>Заботиться о благополучии животных</li>
+                    </ul>
+                </div>
+                
+                <div id="faqTab" class="docs-tab-content">
+                    <h3>Часто задаваемые вопросы</h3>
+                    <div class="faq-item">
+                        <h4>Как зарегистрироваться на платформе?</h4>
+                        <p>Нажмите кнопку "Регистрация" в правом верхнем углу и заполните форму. После подтверждения email вы получите доступ ко всем функциям.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Сколько стоит размещение объявления?</h4>
+                        <p>Размещение объявлений о животных полностью бесплатно. Платные услуги доступны только для продвижения объявлений.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Как обеспечить безопасность при передаче животного?</h4>
+                        <p>Мы рекомендуем встречаться в публичных местах, проверять документы и заключать простой договор передачи. Никогда не передавайте животных несовершеннолетним без присутствия взрослых.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Что делать, если нашел ошибку в работе сайта?</h4>
+                        <p>Сообщите об ошибке через чат-бота или напишите на support@pettashkent.uz. Мы постараемся исправить её как можно скорее.</p>
+                    </div>
+                </div>
+                
+                <div id="storiesTab" class="docs-tab-content">
+                    <h3>Истории успеха</h3>
+                    <div class="story">
+                        <h4>История Барсика</h4>
+                        <p>Барсик был найден на улице в тяжелом состоянии. Благодаря нашей платформе он нашел временный приют у волонтера Марии, которая выходила его. Через месяц Барсик обрел постоянную семью - семью Алиевых, которые увидели его историю на нашем сайте.</p>
+                    </div>
+                    <div class="story">
+                        <h4>Как Рекс нашел службу</h4>
+                        <p>Немецкая овчарка Рекс была передана в приют после того, как его хозяева переехали за границу. Через нашу платформу его заметил кинологический центр. Теперь Рекс служит в полиции и помогает обеспечивать безопасность города.</p>
+                    </div>
+                    <div class="story">
+                        <h4>Волонтерство меняет жизни</h4>
+                        <p>Анна начала как волонтер, предлагая временный уход животным. За год через её дом прошло 15 кошек и 8 собак. Все они нашли постоянные семьи. Теперь Анна координирует группу из 20 волонтеров в своем районе.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер с картой -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Pet Tashkent</h3>
+                <p>Городская экосистема животных</p>
+                <div class="social-links">
+                    <a href="https://t.me/pettashkent" target="_blank" id="telegramLink"><i class="fab fa-telegram"></i></a>
+                    <a href="https://instagram.com/pettashkent" target="_blank" id="instagramLink"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/pettashkent" target="_blank" id="facebookLink"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Приюты</h3>
+                <a href="tel:+998901234567" class="shelter-phone" id="shelterPhone1">
+                    <i class="fas fa-phone"></i> +998 (90) 123-45-67
+                </a>
+                <a href="tel:+998901234568" class="shelter-phone" id="shelterPhone2">
+                    <i class="fas fa-phone"></i> +998 (90) 123-45-68
+                </a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Быстрые ссылки</h3>
+                <a href="#home" id="footerHome">Главная</a>
+                <a href="#animals" id="footerAnimals">Животные</a>
+                <a href="#docs" id="footerDocs">Документы</a>
+                <a href="#dashboard" id="footerDashboard">Поиск</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Пожертвования</h3>
+                <div class="donation-form">
+                    <input type="number" id="donationAmount" placeholder="Сумма (сум)" min="1000">
+                    <button class="btn btn-donate" id="donateBtn">
+                        <i class="fas fa-heart"></i> Помочь
+                    </button>
+                </div>
+                <div id="donationResult" class="donation-result"></div>
+            </div>
+        </div>
+        
+        <div id="map" class="footer-map">
+            <div id="mapContainer"></div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pet Tashkent. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js.js"></script>
+</body>
+</html>
